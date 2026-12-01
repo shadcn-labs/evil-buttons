@@ -13,10 +13,7 @@ import { LandingFooter } from "@/components/landing/landing-footer";
 import { ShaderBackdrop, TopScrim } from "@/components/landing/shader-backdrop";
 import { ShowcaseCarousel } from "@/components/landing/showcase-carousel";
 import { SponsorRibbon } from "@/components/landing/sponsor-ribbon";
-import {
-  SHADCN_LABS_URL,
-  ShadcnLabsLogomark,
-} from "@/components/shadcn-labs";
+import { ShadcnLabsLogomark } from "@/components/shadcn-labs";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import { siteConfig } from "@/lib/seo";
 import { toggleTheme } from "@/lib/theme-preference";
@@ -102,22 +99,25 @@ export function Navbar() {
   );
 }
 
-/** "Backed by" chip above the headline, in the same mono label voice as the showcase cards. */
-function BackedBy() {
+/** "Part of Shadcn Labs" chip above the headline: the way into /shadcn-labs. */
+function PartOfShadcnLabs() {
   return (
-    <a
-      href={SHADCN_LABS_URL}
-      target="_blank"
-      rel="noopener"
-      aria-label="Backed by Shadcn Labs"
+    <Link
+      href="/shadcn-labs"
+      aria-label="Part of Shadcn Labs"
       className="group mb-6 inline-flex h-7 items-center gap-2.5 rounded-full border border-foreground/10 bg-background/30 px-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-md transition-colors hover:border-foreground/20 hover:bg-background/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring short:mb-3"
     >
       <span className="font-mono text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase transition-colors group-hover:text-foreground">
-        Backed by
+        Part of
       </span>
       <span aria-hidden className="h-3 w-px bg-foreground/15" />
       <ShadcnLabsLogomark className="h-3 w-auto text-foreground transition-colors duration-200 group-hover:text-[#f06292]" />
-    </a>
+      <ArrowRight
+        aria-hidden
+        className="-ml-1 size-3 text-muted-foreground transition-[translate,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
+        weight="bold"
+      />
+    </Link>
   );
 }
 
@@ -137,7 +137,7 @@ export function LandingPage({ categories, children }: LandingPageProps) {
         <Navbar />
 
         <section className="mx-auto flex max-w-3xl shrink-0 flex-col items-center px-4 pt-[clamp(0.75rem,5dvh,4rem)] text-center">
-          <BackedBy />
+          <PartOfShadcnLabs />
           <h1 className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-6xl short:text-3xl short:sm:text-5xl">
             Animated buttons, built with an{" "}
             {/* Easter egg: "evil" is a quiet link into the /drop trap. It reads as

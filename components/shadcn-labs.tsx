@@ -1,4 +1,5 @@
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 
 // Shadcn Labs marks from https://www.shadcn-labs.com/brand, recolored to
 // currentColor so they follow the active theme.
@@ -33,24 +34,22 @@ export function ShadcnLabsLogotype({ className }: { className?: string }) {
   );
 }
 
-/** "Backed by Shadcn Labs" credit, the docs counterpart of TracwellCard. */
+/** "Part of Shadcn Labs" credit, the docs counterpart of TracwellCard. */
 export function ShadcnLabsCard() {
   return (
-    <a
-      href={SHADCN_LABS_URL}
-      target="_blank"
-      rel="noopener"
-      aria-label="Backed by Shadcn Labs"
+    <Link
+      href="/shadcn-labs"
+      aria-label="Part of Shadcn Labs"
       className="group flex items-center gap-2 rounded-lg border border-border bg-linear-to-br from-[#f06292]/10 via-[#f06292]/4 to-transparent px-3 py-2.5 text-xs text-muted-foreground transition-colors hover:border-[#f06292]/35 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:from-[#f06292]/15 dark:via-[#f06292]/6"
     >
       <span className="flex min-w-0 flex-1 items-center gap-1.5">
-        <span className="shrink-0">Backed by</span>
+        <span className="shrink-0">Part of</span>
         <ShadcnLabsLogotype className="h-2.5 w-auto shrink-0 text-foreground" />
       </span>
-      <ArrowUpRightIcon
+      <ArrowRightIcon
         size={12}
-        className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
       />
-    </a>
+    </Link>
   );
 }
