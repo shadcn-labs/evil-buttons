@@ -13,7 +13,7 @@ import { LandingFooter } from "@/components/landing/landing-footer";
 import { ShaderBackdrop, TopScrim } from "@/components/landing/shader-backdrop";
 import { ShowcaseCarousel } from "@/components/landing/showcase-carousel";
 import { SponsorRibbon } from "@/components/landing/sponsor-ribbon";
-import { ShadcnLabsLogomark } from "@/components/shadcn-labs";
+import { ShadcnLabsLogotype } from "@/components/shadcn-labs";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import { siteConfig } from "@/lib/seo";
 import { toggleTheme } from "@/lib/theme-preference";
@@ -105,16 +105,13 @@ function PartOfShadcnLabs() {
     <Link
       href="/shadcn-labs"
       aria-label="Part of Shadcn Labs"
-      className="group mb-6 inline-flex h-7 items-center gap-2.5 rounded-full border border-foreground/10 bg-background/30 px-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-md transition-colors hover:border-foreground/20 hover:bg-background/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring short:mb-3"
+      className="group mb-6 inline-flex h-8 items-center gap-2 rounded-full border border-foreground/10 bg-background/75 pr-3 pl-3.5 text-[13px] font-medium text-foreground/75 shadow-xs backdrop-blur-md transition-colors hover:border-foreground/20 hover:bg-background/90 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring short:mb-3"
     >
-      <span className="font-mono text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase transition-colors group-hover:text-foreground">
-        Part of
-      </span>
-      <span aria-hidden className="h-3 w-px bg-foreground/15" />
-      <ShadcnLabsLogomark className="h-3 w-auto text-foreground transition-colors duration-200 group-hover:text-[#f06292]" />
+      Part of
+      <ShadcnLabsLogotype className="h-3 w-auto text-foreground" />
       <ArrowRight
         aria-hidden
-        className="-ml-1 size-3 text-muted-foreground transition-[translate,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
+        className="size-3.5 text-foreground/60 transition-[translate,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
         weight="bold"
       />
     </Link>
